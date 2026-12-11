@@ -1,0 +1,24 @@
+/* The SDK's content inset is the space for Telegram controls inside the device
+   safe area. Native env() and the SDK's system inset describe the same notch. */
+:root[data-telegram-app] {
+  --sp-inset-top:calc(max(env(safe-area-inset-top,0px),var(--sp-tg-safe-top,0px)) + var(--sp-tg-content-top,0px));
+  --sp-inset-right:calc(max(env(safe-area-inset-right,0px),var(--sp-tg-safe-right,0px)) + var(--sp-tg-content-right,0px));
+  --sp-inset-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--sp-tg-safe-bottom,0px)) + var(--sp-tg-content-bottom,0px));
+  --sp-inset-left:calc(max(env(safe-area-inset-left,0px),var(--sp-tg-safe-left,0px)) + var(--sp-tg-content-left,0px));
+  scroll-padding-top:var(--sp-inset-top);
+}
+:root[data-telegram-app] .sp-skip-to-content {top:calc(var(--sp-inset-top) + 3px)}
+:root[data-telegram-app] .sp-header-inner {padding-inline:max(19px,var(--sp-inset-left)) max(19px,var(--sp-inset-right))}
+:root[data-telegram-app] dialog[open]:not(#sp-phone-portrait) {
+  inset-block:calc(var(--sp-inset-top) + 6px) calc(var(--sp-inset-bottom) + 6px);
+  max-height:calc(min(var(--sp-tg-height,100dvh),100dvh,var(--speechy-visible-height,100dvh)) - var(--sp-inset-top) - var(--sp-inset-bottom) - 16px);
+  max-width:calc(100vw - var(--sp-inset-left) - var(--sp-inset-right) - 24px);
+}
+/* Desktop cards sit below a shared header. Phone exercise and reward artwork
+   instead fills the clock area and insets only the real controls inside it. */
+:root[data-telegram-app]:is([data-device=tablet],[data-device=desktop]) #root .sp-header .sp-header-inner {
+  padding-top:var(--sp-inset-top);
+}
+:root[data-telegram-app]:is([data-device=tablet],[data-device=desktop]) #root :is(.sp-wizard-header,.sp-auth) {
+  padding-top:max(12px,var(--sp-inset-top));
+}

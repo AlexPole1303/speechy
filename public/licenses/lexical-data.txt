@@ -1,0 +1,5 @@
+Speechy lexical data notices
+
+English–Russian and Russian–English dictionaries, edition 2026.12.07. Copyright © 2002–2026 Wiktionary contributors, © 2014–2026 Karl Bartel (WikDict). Original distributions: https://download.freedict.org/dictionaries/eng-rus/2026.12.07/ and https://download.freedict.org/dictionaries/rus-eng/2026.12.07/ . Adaptations include extraction of entries, removal of stress marks from translations, normalised search, indexing, display and study selection. These dictionary adaptations are distributed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.
+
+Word frequency estimates calculated with wordfreq by Robyn Speer et al., https://github.com/rspeer/wordfreq . Code Apache-2.0, bundled frequency data CC BY-SA 4.0.

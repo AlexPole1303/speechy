@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Speechy — английский каждый день",
+  "short_name": "Speechy",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#b393ef",
+  "theme_color": "#b393ef",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

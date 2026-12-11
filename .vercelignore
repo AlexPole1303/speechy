@@ -1,0 +1,11 @@
+.env*
+.git
+.vercel
+node_modules
+dist
+test-results
+tests
+docs
+design-qa.md
+illustrations
+deliverables

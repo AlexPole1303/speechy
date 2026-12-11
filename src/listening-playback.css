@@ -1,0 +1,72 @@
+.cc .cc-listening-editor { gap: 15px; }
+.cc .cc-listening-editor .cc-filebar { padding: 0; background: transparent; }
+.cc .cc-listening-editor .cc-filebar audio { flex: 1; min-width: 0; }
+.cc .cc-listening-editor .cc-filebar .cc-icon-btn {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--sp-muted);
+}
+.cc-audio-range { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.cc .cc-listening-editor .cc-field { min-width: 0; gap: 6px; }
+.cc .cc-listening-editor .cc-field :is(input,textarea,select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 13px;
+  box-shadow: none;
+  border: 0;
+  border-radius: 13px;
+  background: var(--sp-soft);
+  color: var(--sp-ink);
+}
+/* Keep the native picker and give Safari the same full-height field as the time controls. */
+.cc .cc-listening-editor .cc-field:has(> select) { position: relative; }
+.cc .cc-listening-editor .cc-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  padding-right: 35px;
+}
+.cc .cc-listening-editor .cc-field:has(> select)::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  bottom: 20px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--sp-ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.cc .cc-listening-editor .cc-field :is(input,textarea)::placeholder { color: var(--sp-muted); opacity: 1; }
+.cc .cc-listening-editor .cc-secondary {
+  min-height: 44px;
+  border: 0;
+  background: var(--sp-soft);
+  color: var(--sp-ink);
+}
+.cc .cc-listening-editor :is(select,input,textarea,button):focus-visible,
+.sk-assigned-listening button:focus-visible { outline: 2px solid var(--sp-focus); outline-offset: 3px; }
+.sk-assigned-listening .sk-transport { gap: 10px; padding: 8px 11px; border: 0; box-shadow: none; border-radius: 21px; }
+.sk-assigned-listening .sk-play { width: 44px; height: 44px; color: var(--sp-paper); }
+.sk-assigned-listening .sk-play:disabled { color: var(--sp-disabled-ink); background: var(--sp-disabled-fill); cursor: default; }
+.sk-assigned-listening .sk-rate {
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sp-ink);
+}
+.sk-assigned-listening .sk-rate[aria-pressed="true"] { color: var(--sp-accent); font-weight: 750; }
+.sk-assigned-listening .sk-time { color: var(--sp-muted); font-weight: 530; }
+.sk-assigned-listening .sk-listen-cue {
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 4px;
+  color: var(--sp-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}

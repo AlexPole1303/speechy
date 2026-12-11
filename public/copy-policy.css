@@ -1,0 +1,48 @@
+/* Every route, including guest screens and native dialogs, starts with app controls. */
+:is(#root,body) {
+  --sp-select: none;
+  --sp-exercise-select: none;
+}
+:is(#root,body) [data-account-role="teacher"] { --sp-exercise-select: text; }
+:is(#root,body), :is(#root,body) :where(*) {
+  -webkit-user-select: var(--sp-select);
+  user-select: var(--sp-select);
+}
+:is(#root,body) :where(button, a, label, nav, summary, [role="button"], [role="tab"], [role="navigation"]) {
+  --sp-select: none;
+}
+
+/* Authored text and correspondence can be selected independently of the adjacent action. */
+:is(#root,body) :where(
+  [data-copy="content"], [data-copy="own"], .ex-transcript strong,
+  .sp-word-head h1, .sp-ipa, .sp-example p, .sp-meaning, .sp-translation p, .sp-senses li, .sp-phrases p,
+  .sp-day-term, .sp-word-row>a, .lr-word-heading :is(a,strong), .lr-meaning, .lr-example, .lr-recast,
+  .hb-row h3, .hb-row p, .hb-reader-heading h1, .hb-reader-heading>p, .hb-prose p, .hb-example p, .hb-example small,
+  .hb-mistake blockquote, .hb-mistake p, .cc-resource h2, .cc-resource p, .cc-message>p,
+  .cc-event .cc-row-main :is(strong,p), .talk-bubble>p, .lc-transcript li>span
+) { --sp-select: text; }
+
+/* These elements contain a question, its material, or an authored answer, in any kind of lesson. */
+:is(#root,body) :where(
+  [data-copy="exercise"], .pr-prompt, .pr-context, .pr-option>span:first-child, .pr-tile, .pr-pair,
+  .ex-speech-bubble, .ex-sample>span, .pr-hint>p, .pr-feedback:not(.pr-fb-private) p,
+  .ex-coach>p, .ex-coach li, .talk-greeting>p[lang], .talk-suggestions button,
+  .hb-self>p, .hb-answer-options button, .hb-response,
+  .cc-reviewed>div>small, .cc-reviewed>div>strong, .cc-reviewed>div>p,
+  .cc-preview-heading h2, .cc-preview-exercise>h3, .cc-context, .cc-chat-preview p,
+  .cc-preview-exercise :is(.cc-option,.cc-match-line), .cc-preview-exercise .cc-detail p,
+  .cc-preview-exercise :is(.cc-chips,.cc-answer-bank) button, .cc-preview-answer :is(strong,p),
+  .cc-lesson-card h2, .cq-source-text, .cq-evidence li, .cc-block label>[lang],
+  .cq-items small
+) { --sp-select: var(--sp-exercise-select); }
+
+/* Selected input values use the browser's native copy, cut and paste, including read-only responses. */
+:is(#root,body) :where(
+  textarea, input:not([type]), input:is([type="text"],[type="search"],[type="url"],[type="tel"],[type="email"],[type="password"],[type="number"]),
+  [contenteditable]:not([contenteditable="false"])
+) { --sp-select: text; -webkit-touch-callout: default; }
+:is(#root,body) .sp-recovery-code { --sp-select: all; -webkit-touch-callout: default; }
+:is(#root,body) :where([data-copy="ui"], [aria-hidden="true"], .sp-sr, .cc-visually-hidden,
+  .pr-feedback p>b, .hb-response>strong, .cc-preview-answer p>b, .cc-preview-exercise select) {
+  --sp-select: none;
+}

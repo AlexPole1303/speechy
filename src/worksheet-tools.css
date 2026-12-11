@@ -1,0 +1,30 @@
+.cc .worksheet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 8px 0; }
+.cc .worksheet-toolbar button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 9px; border: 0; border-radius: 12px; background: transparent; color: var(--sp-ink); font-size: .9rem; line-height: 1.24; }
+.cc .worksheet-toolbar button[aria-pressed=true] { color: var(--sp-accent); background: var(--sp-light-purple); }
+.cc .worksheet-toolbar svg { width: 18px; height: 18px; flex: none; }
+.cc .worksheet-toolbar button:disabled { color: var(--sp-muted); opacity: .63; }
+.cc .worksheet-choice { display: grid; gap: 4px; margin: 6px 0 12px; }
+.cc .worksheet-choice label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--sp-soft); color: var(--sp-ink); cursor: pointer; font-size: .94rem; }
+.worksheet-choice input { width: 18px; height: 18px; flex: none; accent-color: var(--sp-accent); }
+.cc .worksheet-choice label:has(:checked) { background: var(--sp-light-purple); }
+.cc .worksheet-found, .worksheet-mark { position: absolute; background: transparent; border: 2px solid rgba(71,53,88,.6); border-radius: 4px; padding: 0; }
+.cc .worksheet-found.picked, .worksheet-mark { border-color: #70419b; background: #9063bd24; }
+.worksheet-found b, .worksheet-mark b { position: absolute; top: 0; left: 0; min-width: 20px; border-radius: 0 0 7px 0; background: #62338e; color: white; font: 600 12px/1.6 system-ui; }
+.cc .worksheet-found:focus-visible { outline: 3px solid #41116e; outline-offset: 3px; }
+.cc-sheet-preview { isolation: isolate; }
+.cc .worksheet-history { margin-top: 12px; border: 0; padding: 0; background: transparent; font-size: .95rem; }
+.cc .worksheet-history summary, .cc .worksheet-bulk summary { min-height: 44px; align-content: center; color: var(--sp-ink); }
+.worksheet-history ol, .worksheet-history ul { margin: 0; padding: 0; list-style: none; }
+.worksheet-history li { display: grid; gap: 2px; overflow-wrap: anywhere; padding: 8px 0; }
+.worksheet-history small { color: var(--sp-muted); }
+.worksheet-history a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sp-accent); text-decoration: underline; text-underline-offset: .17em; }
+.cc .worksheet-bulk { margin-top: 14px; border: 0; background: transparent; }
+.worksheet-bulk > div { padding-top: 8px; }
+@media (hover: hover) {
+  .cc .worksheet-toolbar button:not(:disabled):hover { background: var(--sp-soft); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc .worksheet-toolbar button, .worksheet-choice label { transition: background-color .18s ease, transform .2s ease; }
+  .cc .worksheet-toolbar button:not(:disabled):active { transform: scale(.975); }
+}
+

@@ -1,0 +1,13 @@
+import base from './ui-en.json';
+import telegram from './telegram-en.json';
+import student from './student-en.json';
+import practice from './skills-en.json';
+import handbook from './handbook-en.json';
+import call from './call-en.json';
+import listening from './listening-en.json';
+import recommendations from './recommendation-en.json';
+import teacher from './teacher-en.json';
+import assignment from './assignment-en.json';
+import worksheet from './worksheet-en.json';
+import trophies from './trophies-en.json';
+export default {...base, ...telegram, ...student, ...practice, ...handbook, ...call, ...listening, ...recommendations, ...teacher, ...assignment, ...worksheet, ...trophies};

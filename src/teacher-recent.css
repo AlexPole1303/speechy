@@ -1,0 +1,19 @@
+.tr-recent {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:22px;margin-top:24px;min-width:0;color:var(--sp-ink)}
+.tr-recent>div {min-width:0}
+.tr-heading {display:flex;align-items:center;justify-content:space-between;min-height:43px}
+.tr-heading h2 {margin:0;font:inherit;font-weight:650;font-size:20px;letter-spacing:-.04em}
+.tr-heading button,.tr-recent li button {color:inherit;border:0;cursor:pointer;background:transparent;box-shadow:none}
+.tr-heading button {display:grid;place-items:center;width:44px;height:44px;color:var(--sp-muted)}
+.tr-recent svg {width:20px;height:20px;stroke-width:1.65}
+.tr-recent ul {display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.tr-recent li {min-width:0;border:0}
+.tr-recent li button {display:grid;grid-template-columns:25px minmax(0,1fr) 16px;gap:9px;align-items:center;text-align:left;width:100%;padding:11px 14px;min-height:54px;border-radius:14px;background:var(--sp-soft)}
+.tr-recent li button>svg:first-child {color:var(--sp-ink)}
+.tr-recent li button>svg:last-child {width:16px;color:var(--sp-muted)}
+.tr-recent li span {display:grid;gap:3px;min-width:0}
+.tr-recent li strong,.tr-recent li small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-recent li strong {font-size:14px;font-weight:610}
+.tr-recent li small {font-size:12px;color:var(--sp-muted)}
+.tr-recent button:focus-visible {outline:3px solid var(--sp-focus);outline-offset:3px}
+@media(hover:hover) {.tr-recent li button:hover {background:var(--sp-light-purple)}}
+@media(max-width:600px) {.tr-recent{gap:15px;margin-top:17px}.tr-heading h2{font-size:18px}.tr-recent li button{min-height:52px;padding:10px 12px}}

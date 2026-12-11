@@ -1,0 +1,397 @@
+{
+  "source": "613968e3b0b789fc33936fb5eba1973176ba7d11",
+  "archiveSha256": "7a38094f75a6e4bb36d182f0a6658626f23eeca573346fc59d9085abf49bb6c5",
+  "dictionary": "74790861f652b15e4ac49015a90074ad62a27690",
+  "dictionarySha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+  "modelSha256": "c5cd234298ef24721760a9bc1a29ec3b9f10ccfb6f0d32dd383eba9a8ca19158",
+  "labels": "mean of the 5 independent sentence-level expert ratings, original scale 0\u201310",
+  "seed": 762,
+  "partitions": {
+    "train": {
+      "recordings": 1080,
+      "distinctSpeakers": 54
+    },
+    "valid": {
+      "recordings": 260,
+      "distinctSpeakers": 13
+    },
+    "test": {
+      "recordings": 1220,
+      "distinctSpeakers": 61
+    }
+  },
+  "featureRejections": {},
+  "validationChoosesAlignment": {
+    "fluency": true,
+    "accuracy": true,
+    "prosody": true
+  },
+  "models": {
+    "mean": {
+      "validation": {
+        "fluency": {
+          "mae": 1.4876,
+          "rmse": 1.7668,
+          "pearson": 0.0,
+          "spearman": 0.0
+        },
+        "accuracy": {
+          "mae": 1.5274,
+          "rmse": 1.8115,
+          "pearson": 0.0,
+          "spearman": 0.0
+        },
+        "prosody": {
+          "mae": 1.4363,
+          "rmse": 1.7087,
+          "pearson": 0.0,
+          "spearman": 0.0
+        }
+      },
+      "test": {
+        "fluency": {
+          "mae": 1.3832,
+          "rmse": 1.596,
+          "pearson": 0.0,
+          "spearman": 0.0
+        },
+        "accuracy": {
+          "mae": 1.4856,
+          "rmse": 1.752,
+          "pearson": 0.0,
+          "spearman": 0.0
+        },
+        "prosody": {
+          "mae": 1.4084,
+          "rmse": 1.5996,
+          "pearson": 0.0,
+          "spearman": 0.0
+        }
+      }
+    },
+    "timing": {
+      "validation": {
+        "fluency": {
+          "mae": 0.7299,
+          "rmse": 1.0021,
+          "pearson": 0.8326,
+          "spearman": 0.722
+        },
+        "accuracy": {
+          "mae": 0.9674,
+          "rmse": 1.2933,
+          "pearson": 0.7124,
+          "spearman": 0.6472
+        },
+        "prosody": {
+          "mae": 0.7986,
+          "rmse": 1.0547,
+          "pearson": 0.7971,
+          "spearman": 0.6977
+        }
+      },
+      "test": {
+        "fluency": {
+          "mae": 0.7252,
+          "rmse": 0.9034,
+          "pearson": 0.8163,
+          "spearman": 0.7455
+        },
+        "accuracy": {
+          "mae": 0.9572,
+          "rmse": 1.2216,
+          "pearson": 0.7079,
+          "spearman": 0.6546
+        },
+        "prosody": {
+          "mae": 0.8139,
+          "rmse": 0.9971,
+          "pearson": 0.7751,
+          "spearman": 0.7129
+        }
+      },
+      "settings": {
+        "ridge": 100.0,
+        "waveScale": 0
+      }
+    },
+    "acoustic": {
+      "validation": {
+        "fluency": {
+          "mae": 0.7432,
+          "rmse": 0.957,
+          "pearson": 0.8677,
+          "spearman": 0.791
+        },
+        "accuracy": {
+          "mae": 0.9462,
+          "rmse": 1.2163,
+          "pearson": 0.762,
+          "spearman": 0.7112
+        },
+        "prosody": {
+          "mae": 0.7793,
+          "rmse": 1.01,
+          "pearson": 0.8356,
+          "spearman": 0.7668
+        }
+      },
+      "test": {
+        "fluency": {
+          "mae": 0.6038,
+          "rmse": 0.7703,
+          "pearson": 0.8719,
+          "spearman": 0.8464
+        },
+        "accuracy": {
+          "mae": 0.852,
+          "rmse": 1.1227,
+          "pearson": 0.7665,
+          "spearman": 0.7576
+        },
+        "prosody": {
+          "mae": 0.6811,
+          "rmse": 0.8591,
+          "pearson": 0.8413,
+          "spearman": 0.823
+        }
+      },
+      "settings": {
+        "ridge": 100.0,
+        "waveScale": 0.8
+      }
+    },
+    "aligned": {
+      "validation": {
+        "fluency": {
+          "mae": 0.6828,
+          "rmse": 0.8932,
+          "pearson": 0.8784,
+          "spearman": 0.803
+        },
+        "accuracy": {
+          "mae": 0.8784,
+          "rmse": 1.1299,
+          "pearson": 0.7891,
+          "spearman": 0.7315
+        },
+        "prosody": {
+          "mae": 0.7235,
+          "rmse": 0.9511,
+          "pearson": 0.8478,
+          "spearman": 0.7808
+        }
+      },
+      "test": {
+        "fluency": {
+          "mae": 0.5918,
+          "rmse": 0.7476,
+          "pearson": 0.8795,
+          "spearman": 0.8471
+        },
+        "accuracy": {
+          "mae": 0.8169,
+          "rmse": 1.0714,
+          "pearson": 0.788,
+          "spearman": 0.7628
+        },
+        "prosody": {
+          "mae": 0.6687,
+          "rmse": 0.8348,
+          "pearson": 0.8503,
+          "spearman": 0.8258
+        }
+      },
+      "settings": {
+        "ridge": 35.0,
+        "waveScale": 0.8
+      }
+    },
+    "selected": {
+      "validation": {
+        "fluency": {
+          "mae": 0.6828,
+          "rmse": 0.8932,
+          "pearson": 0.8784,
+          "spearman": 0.803
+        },
+        "accuracy": {
+          "mae": 0.8784,
+          "rmse": 1.1299,
+          "pearson": 0.7891,
+          "spearman": 0.7315
+        },
+        "prosody": {
+          "mae": 0.7235,
+          "rmse": 0.9511,
+          "pearson": 0.8478,
+          "spearman": 0.7808
+        }
+      },
+      "test": {
+        "fluency": {
+          "mae": 0.5918,
+          "rmse": 0.7476,
+          "pearson": 0.8795,
+          "spearman": 0.8469
+        },
+        "accuracy": {
+          "mae": 0.8166,
+          "rmse": 1.0711,
+          "pearson": 0.7882,
+          "spearman": 0.7628
+        },
+        "prosody": {
+          "mae": 0.6679,
+          "rmse": 0.8342,
+          "pearson": 0.8506,
+          "spearman": 0.8264
+        }
+      }
+    }
+  },
+  "headDetails": {
+    "fluency": {
+      "pearson95": [
+        0.84262856,
+        0.9056023
+      ],
+      "maeGainOverTiming95": [
+        0.07903357,
+        0.18278086
+      ],
+      "withinSpeakerPearson": 0.4799
+    },
+    "accuracy": {
+      "pearson95": [
+        0.73391106,
+        0.82593493
+      ],
+      "maeGainOverTiming95": [
+        0.0759691,
+        0.20183979
+      ],
+      "withinSpeakerPearson": 0.2099
+    },
+    "prosody": {
+      "pearson95": [
+        0.80296424,
+        0.88439373
+      ],
+      "maeGainOverTiming95": [
+        0.08651486,
+        0.20521157
+      ],
+      "withinSpeakerPearson": 0.3932
+    }
+  },
+  "recordingOverlap": {
+    "testNewPrompt": 1180,
+    "testRepeatedPrompt": 40
+  },
+  "slices": {
+    "novelPrompt": {
+      "observations": 1180,
+      "speakers": 59,
+      "fluency": {
+        "mae": 0.5887,
+        "rmse": 0.7453,
+        "pearson": 0.8821,
+        "spearman": 0.8507
+      },
+      "accuracy": {
+        "mae": 0.816,
+        "rmse": 1.0707,
+        "pearson": 0.792,
+        "spearman": 0.7681
+      },
+      "prosody": {
+        "mae": 0.6603,
+        "rmse": 0.8279,
+        "pearson": 0.8544,
+        "spearman": 0.8308
+      }
+    },
+    "femaleMetadata": {
+      "observations": 620,
+      "speakers": 31,
+      "fluency": {
+        "mae": 0.5991,
+        "rmse": 0.7585,
+        "pearson": 0.8852,
+        "spearman": 0.8854
+      },
+      "accuracy": {
+        "mae": 0.857,
+        "rmse": 1.0995,
+        "pearson": 0.7986,
+        "spearman": 0.8115
+      },
+      "prosody": {
+        "mae": 0.6851,
+        "rmse": 0.8524,
+        "pearson": 0.8525,
+        "spearman": 0.8636
+      }
+    },
+    "maleMetadata": {
+      "observations": 600,
+      "speakers": 30,
+      "fluency": {
+        "mae": 0.5843,
+        "rmse": 0.7361,
+        "pearson": 0.8743,
+        "spearman": 0.8014
+      },
+      "accuracy": {
+        "mae": 0.7749,
+        "rmse": 1.0409,
+        "pearson": 0.7608,
+        "spearman": 0.6857
+      },
+      "prosody": {
+        "mae": 0.6502,
+        "rmse": 0.815,
+        "pearson": 0.8449,
+        "spearman": 0.7708
+      }
+    }
+  },
+  "heldoutAgeRange": [
+    19,
+    43
+  ],
+  "inputCoverage": {
+    "knownPronunciations": 2554,
+    "all": 2560
+  },
+  "trainedPromptRange": [
+    4,
+    10
+  ],
+  "microphoneTraining": {
+    "trainingReplicas": 2160,
+    "validationReplicas": 520,
+    "selection": "clean validation MAE within 5% of v1 and simulated validation microphone change reduced by at least 20%",
+    "cleanModel": {
+      "cleanValidationMae": 0.7601656024141336,
+      "simulatedChannelDifference": 0.4406911857514921
+    },
+    "invarianceModel": {
+      "cleanValidationMae": 0.761570572592883,
+      "simulatedChannelDifference": 0.23499381808300057
+    },
+    "accepted": true,
+    "consistencyPenalty": 2,
+    "validationStabilityWeight": 0.6
+  },
+  "servingParity": {
+    "matchingHeldoutClips": 1220,
+    "matchingQuantizedScores": 3660,
+    "alignment": {
+      "dictionary": 1218,
+      "acoustic_only": 2
+    },
+    "uniqueAdultPcmHashes": 2560
+  }
+}

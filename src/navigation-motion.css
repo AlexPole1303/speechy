@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion:no-preference) {
+  :root { view-transition-name:none; --sp-next-x:13px; --sp-prev-x:-7px; }
+  :root[data-nav-direction=back] { --sp-next-x:-13px; --sp-prev-x:7px; }
+  /* A sliding view must not temporarily enlarge the mobile visual viewport. */
+  :is(.sp-app,.sp-auth,.sp-wizard,.tg-flow,.sp-not-found) { overflow-x:clip; }
+  :is(.sp-main,.sp-auth-side,.sp-wizard-main,.tg-flow-scene,.sp-not-found-scene)[data-route-phase=leaving] { view-transition-name:speechy-out; }
+  ::view-transition, ::view-transition-group(speechy-out), ::view-transition-image-pair(speechy-out),
+  ::view-transition-old(speechy-out) { pointer-events:none; }
+  ::view-transition-group(speechy-out) { animation:none; }
+  ::view-transition-old(speechy-out) { animation:sp-leave-screen 205ms cubic-bezier(.25,.32,.28,1) both; mix-blend-mode:normal; }
+  @keyframes sp-leave-screen { from { opacity:1; transform:none; } to { opacity:0; transform:translateX(var(--sp-prev-x)); } }
+}
+@media (min-width:701px) {
+  :root { --sp-next-x:10px; --sp-prev-x:-5px; }
+  :root[data-nav-direction=back] { --sp-next-x:-10px; --sp-prev-x:5px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important; }
+}

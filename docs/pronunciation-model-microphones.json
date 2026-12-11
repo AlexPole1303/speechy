@@ -1,0 +1,118 @@
+{
+  "diagnostic": {
+    "v1": {
+      "modelSha256": "4d520a3d4c23adcd9eb75851c3974e8539886f9176865e95865f5bc59894a5bf",
+      "evaluation": "same reading with simultaneous microphones, score scale 0\u2013100",
+      "source": "https://doi.org/10.7488/ds/2645",
+      "manifestSha256": "55b8a78a0fe67222c86a296757e57bfeb99ba8182890072710ca9ba08a8b2726",
+      "pairs": 12,
+      "speakers": 12,
+      "distinctPrompts": 1,
+      "groups": 4,
+      "withheldPairs": 0,
+      "headDifference": {
+        "fluency": {
+          "meanAbsolute": 8.58,
+          "medianAbsolute": 8.0,
+          "largestAbsolute": 30
+        },
+        "accuracy": {
+          "meanAbsolute": 8.5,
+          "medianAbsolute": 9.5,
+          "largestAbsolute": 23
+        },
+        "prosody": {
+          "meanAbsolute": 7.83,
+          "medianAbsolute": 6.5,
+          "largestAbsolute": 29
+        }
+      }
+    },
+    "v2": {
+      "modelSha256": "c5cd234298ef24721760a9bc1a29ec3b9f10ccfb6f0d32dd383eba9a8ca19158",
+      "evaluation": "same reading with simultaneous microphones, score scale 0\u2013100",
+      "source": "https://doi.org/10.7488/ds/2645",
+      "manifestSha256": "55b8a78a0fe67222c86a296757e57bfeb99ba8182890072710ca9ba08a8b2726",
+      "pairs": 12,
+      "speakers": 12,
+      "distinctPrompts": 1,
+      "groups": 4,
+      "withheldPairs": 0,
+      "headDifference": {
+        "fluency": {
+          "meanAbsolute": 3.25,
+          "medianAbsolute": 3.0,
+          "largestAbsolute": 12
+        },
+        "accuracy": {
+          "meanAbsolute": 3.75,
+          "medianAbsolute": 2.5,
+          "largestAbsolute": 10
+        },
+        "prosody": {
+          "meanAbsolute": 3.08,
+          "medianAbsolute": 2.5,
+          "largestAbsolute": 11
+        }
+      }
+    }
+  },
+  "independent": {
+    "v1": {
+      "modelSha256": "4d520a3d4c23adcd9eb75851c3974e8539886f9176865e95865f5bc59894a5bf",
+      "evaluation": "same reading with simultaneous microphones, score scale 0\u2013100",
+      "source": "https://doi.org/10.7488/ds/2645",
+      "manifestSha256": "7655da1e7d4927963ccb9f1b61556e172befa9535959d83ed7f02be87683b719",
+      "pairs": 12,
+      "speakers": 12,
+      "distinctPrompts": 1,
+      "groups": 4,
+      "withheldPairs": 0,
+      "headDifference": {
+        "fluency": {
+          "meanAbsolute": 5.33,
+          "medianAbsolute": 6.0,
+          "largestAbsolute": 9
+        },
+        "accuracy": {
+          "meanAbsolute": 6.08,
+          "medianAbsolute": 5.0,
+          "largestAbsolute": 16
+        },
+        "prosody": {
+          "meanAbsolute": 5.17,
+          "medianAbsolute": 5.0,
+          "largestAbsolute": 11
+        }
+      }
+    },
+    "v2": {
+      "modelSha256": "c5cd234298ef24721760a9bc1a29ec3b9f10ccfb6f0d32dd383eba9a8ca19158",
+      "evaluation": "same reading with simultaneous microphones, score scale 0\u2013100",
+      "source": "https://doi.org/10.7488/ds/2645",
+      "manifestSha256": "7655da1e7d4927963ccb9f1b61556e172befa9535959d83ed7f02be87683b719",
+      "pairs": 12,
+      "speakers": 12,
+      "distinctPrompts": 1,
+      "groups": 4,
+      "withheldPairs": 0,
+      "headDifference": {
+        "fluency": {
+          "meanAbsolute": 3.83,
+          "medianAbsolute": 4.0,
+          "largestAbsolute": 6
+        },
+        "accuracy": {
+          "meanAbsolute": 5.17,
+          "medianAbsolute": 4.5,
+          "largestAbsolute": 13
+        },
+        "prosody": {
+          "meanAbsolute": 3.67,
+          "medianAbsolute": 4.0,
+          "largestAbsolute": 6
+        }
+      }
+    }
+  }
+}

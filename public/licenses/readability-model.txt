@@ -1,0 +1,34 @@
+Speechy English readability ranker
+Model identifier: speechy-readability-ose-v1
+
+This notice covers the trained parameters and learned vocabulary in
+server/model-readability.json. Speechy distributes that model artifact under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+License: https://creativecommons.org/licenses/by-sa/4.0/
+
+Training data:
+Sowmya Vajjala and Ivana Lučić. OneStopEnglish corpus: A new corpus for
+automatic readability assessment and text simplification (2018).
+https://aclanthology.org/W18-0535/
+https://github.com/nishkalavallabhi/OneStopEnglishCorpus/tree/37f8db3945cd2f3cc0caafe45674147b224349be
+Authors' license: https://creativecommons.org/licenses/by-sa/4.0/
+The released editorial text versions were converted into aligned paragraph
+pairs, normalised and used to learn a linear ranking model. Speechy
+distributes its own learned weights. The corpus text is not distributed
+in the application. No endorsement by the corpus authors is implied.
+
+External evaluation only:
+Yuki Arase, Satoru Uchida and Tomoyuki Kajiwara. CEFR-Based Sentence
+Difficulty Annotation and Assessment (2022), Wiki-Auto portion of CEFR-SP.
+https://aclanthology.org/2022.emnlp-main.416/
+https://github.com/yukiar/CEFR-SP/blob/2ba4a5005fbff68ab0f863891cf977c50fdcda29/CEFR-SP/README.md
+Authors' license for the Wiki-Auto portion:
+https://creativecommons.org/licenses/by-sa/3.0/
+This portion derives from Wiki-Auto and Wikipedia contributors.
+https://github.com/chaojiang06/wiki-auto
+Evaluation used the two annotators' CEFR labels to compute an aggregate
+rank correlation. These sentences and labels did not supply model weights.
+
+Other application assets, teacher materials and student submissions have
+their own provenance. The above dataset and model licenses apply to the
+specified components.

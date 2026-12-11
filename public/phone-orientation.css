@@ -1,0 +1,58 @@
+:root[data-phone-landscape] { --sp-status-color:var(--status-paper) !important; }
+:root[data-phone-landscape]::view-transition { display:none; pointer-events:none; }
+#sp-phone-portrait:not([open]) { display:none; }
+#sp-phone-portrait[open] {
+  position:fixed;
+  inset:0;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:
+    max(14px, env(safe-area-inset-top, 0px))
+    max(24px, env(safe-area-inset-right, 0px))
+    max(14px, env(safe-area-inset-bottom, 0px))
+    max(24px, env(safe-area-inset-left, 0px));
+  display:grid;
+  grid-template-rows:minmax(min-content,1fr);
+  justify-items:center;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:0;
+  outline:0;
+  border-radius:0;
+  z-index:2147483647;
+  background:var(--status-paper, #fff);
+  color:var(--status-ink, #271a36);
+  font-family:'Inter Variable',system-ui,-apple-system,sans-serif;
+  text-align:center;
+}
+#sp-phone-portrait::backdrop { background:var(--status-paper, #fff); }
+.sp-phone-portrait-content {
+  align-self:center;
+  display:grid;
+  justify-items:center;
+  gap:clamp(8px,2.1svh,16px);
+  max-width:100%;
+}
+.sp-phone-portrait-content img { display:block; width:auto; height:clamp(56px,27svh,112px); }
+.sp-phone-portrait-content h1 {
+  max-width:21ch;
+  margin:0;
+  font-size:clamp(23px,6.9svh,33px);
+  font-weight:650;
+  line-height:1.13;
+  letter-spacing:-.043em;
+  text-wrap:balance;
+}
+:root:lang(en) .sp-phone-portrait-content [lang=ru],
+:root:not(:lang(en)) .sp-phone-portrait-content [lang=en] { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  #sp-phone-portrait[open] .sp-phone-portrait-content { animation:sp-phone-turn-in 150ms ease-out; }
+  @keyframes sp-phone-turn-in {
+    from { opacity:.15; transform:translateY(3px); }
+    to { opacity:1; transform:none; }
+  }
+}

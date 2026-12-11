@@ -1,0 +1,74 @@
+Speechy acoustic pronunciation model
+Model identifier: speechy-pronunciation-adult-en-v2
+
+The numerical parameters in server/pronunciation-weights.json are released
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Training and held-out rated speech
+Junbo Zhang, Zhiwen Zhang, Yongqing Wang, Zhiyong Yan, Qiong Song, Yukai
+Huang, Ke Li, Daniel Povey and Yujun Wang (2021). speechocean762: An
+Open-Source Non-Native English Speech Corpus for Pronunciation Assessment.
+https://doi.org/10.21437/Interspeech.2021-1259
+https://www.openslr.org/101/
+https://github.com/jimbozhang/speechocean762/tree/613968e3b0b789fc33936fb5eba1973176ba7d11
+Corpus license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Speechy selected adult speakers, extracted acoustic features, used
+transcribed training speech for phone alignment, and trained regressors on
+the mean sentence scores from five raters. Microphone perturbations of
+training examples preserve the original expert rating. The release includes
+aggregate parameters. Corpus recordings are not part of this distribution.
+
+External evaluation
+Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald (2019). CSTR VCTK
+Corpus: English Multi-speaker Corpus for CSTR Voice Cloning Toolkit,
+version 0.92. University of Edinburgh, Centre for Speech Technology Research.
+https://doi.org/10.7488/ds/2645
+Corpus license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Speechy used pairs of synchronous microphone captures to compare changes in
+model scores for the same reading. The report publishes aggregate statistics.
+The VCTK speech supplied no fitted weights or expert ratings.
+
+English pronunciation lexicon
+server/pronunciation-cmudict.gz contains Carnegie Mellon University's
+CMU Pronouncing Dictionary, revision 74790861f652b15e4ac49015a90074ad62a27690.
+https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690
+Speechy compresses the original dictionary. During acoustic inference it
+uses the canonical entry and removes lexical stress digits. The following original notice applies
+to the redistributed dictionary. These component notices cover their named
+artifacts. Other course materials and learner submissions retain their own
+provenance. No endorsement by the corpus or dictionary creators is implied.
+
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

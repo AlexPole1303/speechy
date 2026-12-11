@@ -1,0 +1,113 @@
+.sp-level-check { position: absolute; width: 14px; height: 14px; top: 10px; right: 9px; color: var(--sp-accent); opacity: 0; }
+.sp-level.is-selected .sp-level-check { opacity: 1; }
+
+@supports selector(:has(button)) {
+  .sp-segment { position: relative; isolation: isolate; overflow: visible; }
+  .sp-segment::before {
+    content: ''; position: absolute; z-index: -1; top: 0; left: 0; width: 50%; height: 100%;
+    background: var(--sp-lavender); border-radius: inherit; pointer-events: none;
+  }
+  .sp-segment button { flex: 1 1 50%; }
+  .sp-segment button[aria-pressed=true] { background: transparent; }
+  .sp-segment:has(button:nth-child(2)[aria-pressed=true])::before { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --sp-ease-out: cubic-bezier(.22,.74,.24,1); }
+  @keyframes sp-scene-in { from { opacity: .7; } to { opacity: 1; } }
+  @keyframes sp-item-in { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes sp-owl-in {
+    from { opacity: .35; transform: translateY(6px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sp-mark-in { from { opacity: .5; transform: scale(.76); } to { opacity: 1; transform: scale(1); } }
+  @keyframes sp-result-in { from { opacity: .66; transform: translateY(5px) scale(.99); } to { opacity: 1; transform: none; } }
+  @keyframes sp-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sp-focus-in { from { opacity: .64; } to { opacity: 1; } }
+
+  /* The router owns the three page roots. These entrances belong to content
+     that can change within a page, such as a question or a report. */
+  .pr-page :is(.pr-card, .pr-chat, .pr-mode-card, .pr-topics),
+  .cc :is(.cc-reference-view, .cc-view), .hb-reader-heading, .sp-auth-formbox > h1,
+  .sp-word-body, .sp-recovery-code, .sp-word-poster, .sp-wizard-top, .talk-greeting, .sl-field legend {
+    animation: sp-scene-in 170ms var(--sp-ease-out);
+  }
+  .sp-question, .pr-prompt, .pr-feedback, .sp-extra-list, .hb-response,
+  .ex-coach, .ex-transcript, .ex-voice-consent, .cc-preview-exercise, .cc-inline-success,
+  .talk-log .talk-bubble:last-of-type, .talk-input, .talk-suggestions,
+  .cc-notice, .pref-notice, .sp-copy-status:not(:empty), .pr-chat .pr-bubble:last-child {
+    animation: sp-item-in 170ms var(--sp-ease-out);
+  }
+  .sp-auth-owl, .sp-hero > .sp-owl, .pr-task-owl, .ex-order-cue img, .pref-avatar img,
+  .pref-mascot img, .cc-hub-hero img, .rw-hero-owl, .hb-intro img, .sp-dictionary-hero .sp-owl, .talk-owl, .sl-head img {
+    animation: sp-owl-in 270ms var(--sp-ease-out);
+  }
+  .sp-placement-result, .pr-result-owl, .pr-result-actions, .rw-congrats, .cc-published {
+    animation: sp-result-in 255ms var(--sp-ease-out);
+  }
+
+  /* Up to four entries start 15 ms apart. Native CSS nesting keeps this list
+     selector in one place. Longer catalogues and reports render immediately. */
+  :is(.sp-skill-grid, .sp-word-list, .sp-levels, .sp-roles, .sp-settings-form, .sp-profile-aside,
+      .cc-list, .cc-library-grid, .cc-resource-grid, .cc-records, .cc-metrics, .cc-hub-links,
+      .pref-list, .pref-choices, .pr-topic-list, .rw-badge-stack, .hb-chapters, .hb-resources,
+      .sl-formats, .sl-additional) {
+    & > :nth-child(-n+4) { animation: sp-item-in 175ms var(--sp-ease-out) var(--sp-entry-delay, 0ms) backwards; }
+    & > :nth-child(2) { --sp-entry-delay: 15ms; }
+    & > :nth-child(3) { --sp-entry-delay: 30ms; }
+    & > :nth-child(4) { --sp-entry-delay: 45ms; }
+  }
+  :is(.cc-dialog, .rw-detail)[open] > :first-child { animation: sp-result-in 190ms var(--sp-ease-out); }
+  :is(.cc-dialog, .rw-detail)[open]::backdrop { animation: sp-overlay-in 150ms ease-out; }
+  :is(.sp-app, .sp-wizard) details[open] > :not(summary) { animation: sp-scene-in 150ms ease-out; }
+  .sp-wizard .sp-step-bars i.is-on { animation: sp-scene-in 150ms ease-out; }
+
+  .pr-page .ex-progress [role=progressbar] > i { transition: transform 230ms var(--sp-ease-out); }
+  .sp-segment::before { transition: transform 175ms var(--sp-ease-out); }
+  .sp-level-check { transform: scale(.78); transition: opacity 125ms, transform 150ms var(--sp-ease-out); }
+  .sp-level.is-selected .sp-level-check { transform: scale(1); }
+  :is(.sp-role-mark, .sp-quiz-option[aria-pressed=true], .sp-favorite-word, .pr-picked .pr-option-mark, .pref-choices [aria-pressed=true]) > svg {
+    animation: sp-mark-in 145ms var(--sp-ease-out);
+  }
+  .sp-app :is(.sp-search, .cc-search, .hb-search):focus-within > svg,
+  .sp-auth .sp-field:focus-within .sp-show-password svg { animation: sp-mark-in 155ms var(--sp-ease-out); }
+  .hb-answer-options [aria-pressed=true] svg, .ex-mic.is-live svg, .rw-filters [aria-pressed=true] svg,
+  .sp-word-actions [aria-pressed=true] svg, .sl-formats .sl-check, .talk-mic.is-live svg { animation: sp-mark-in 145ms var(--sp-ease-out); }
+  .pr-page .pr-option-mark { transition: transform 145ms var(--sp-ease-out); }
+  .pr-page .pr-picked .pr-option-mark { transform: scale(.94); }
+  .sp-auth-form .sp-field input, .sp-settings-form .sp-field input, .sp-switch { transition: none; }
+  .sp-field:focus-within > span:first-child, .sp-app :is(button, a):focus-visible > svg:first-child { animation: sp-focus-in 130ms ease-out; }
+  :is(.sp-app, .sp-auth, .sp-wizard) :is(.sp-skill-card, .sp-soft-button, .sp-dark-button,
+    .sp-class-strip, .sp-level, .sp-role, .sp-quiz-option, .sp-circle,
+    .sp-favorite-word, .sp-icon-link, .sp-audio, .sp-more, .sp-telegram-entry button, .sp-word-row > a,
+    .cc-btn, .cc-link, .cc-icon-btn, .cc-hub-links button, .cc-skill-links button,
+    .pr-option, .pr-primary, .pr-small-primary, .pr-topic-list button, .ex-mic, .ex-sample, .ex-alt, .ex-reset,
+    .pref-row, .pref-primary, .pref-choices button, .rw-primary, .rw-badge, .rw-show-all,
+    .hb-row, .hb-primary, .hb-check, .hb-answer-options button, .hb-tabs button,
+    .sl-field button, .sl-additional button, .talk-mic, .talk-round, .talk-send, .talk-play, .talk-custom,
+    .talk-free, .talk-utility button, .talk-suggestions button) {
+    transition: transform 130ms var(--sp-ease-out), opacity 120ms;
+    &:active:not(:disabled, [aria-disabled=true]) { transform: scale(.985); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.sp-extra-list a, .sp-class-strip, .cc-link, .hb-next, .rw-show-all) > svg:last-child,
+    .sp-skill-card > .sp-card-arrow { transition: transform 140ms var(--sp-ease-out); }
+    :is(.sp-extra-list a, .sp-class-strip, .cc-link, .hb-next, .rw-show-all):hover > svg:last-child {
+      transform: translateX(2px);
+    }
+    .sp-skill-card:hover > .sp-card-arrow { transform: translate(1px,-1px); }
+  }
+  .pr-page .pr-tile:active:enabled { transform: none; }
+  .pr-page .pr-wave-active i:not(:nth-child(4n)) { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, #root, .sp-app, .sp-auth, .sp-wizard, .sp-splash,
+  .sp-app *, .sp-app *::before, .sp-app *::after, .sp-auth *, .sp-auth *::before, .sp-auth *::after,
+  .sp-wizard *, .sp-wizard *::before, .sp-wizard *::after, .sp-splash * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sp-app dialog::backdrop { animation: none !important; }
+  .sp-skill-card:active, .sp-app .pr-tile:active:enabled { transform: none; }
+}

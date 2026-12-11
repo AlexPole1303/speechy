@@ -1,0 +1,19 @@
+.env*
+!.env.example
+.vercel/
+node_modules/
+dist/
+test-results/
+
+# Local caches, backups, and packaged deliverables
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
+*.db
+*.dump
+*.pgenc
+.speechy-local/
+.runtime/
+deliverables/*.zip

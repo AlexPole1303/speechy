@@ -1,0 +1,116 @@
+/* The device marker is set before React. Narrow desktop windows and unfolded
+   devices keep the same navigation as the full-width site. */
+html:is([data-device=tablet],[data-device=desktop]) #root .sp-app>.sp-header { display:block; }
+html:is([data-device=tablet],[data-device=desktop]) .sp-desktop-nav a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+}
+html[data-device=tablet] #root :where(button,select,summary,[role=button],a[href],input[type=range]) {
+  min-block-size:44px;min-inline-size:44px;
+}
+/* iPadOS otherwise fixes the native selector's rendered height at 23px. */
+html[data-device=tablet] #root select:not([multiple]) {
+  appearance:none;-webkit-appearance:none;min-height:44px;padding-inline-end:34px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-size:5px 5px;background-repeat:no-repeat;background-position:right 16px center,right 11px center;
+}
+html[data-device=tablet] #root .sl-select>select {background-image:none;}
+html[data-device=tablet] #root :where(label):has(>input:is([type=checkbox],[type=radio])) {
+  min-block-size:44px;min-inline-size:44px;
+}
+html[data-device=tablet] .sp-header .sp-logo,
+html[data-device=tablet] :is(.sp-auth-switch,.sp-wizard-header) a,
+html[data-device=tablet] .cc :is(.cc-field,.cc-option) a {
+  display:inline-flex;align-items:center;
+}
+html[data-device=tablet] .sp-skill-card .sp-card-arrow {display:block;opacity:1;transform:none;}
+html[data-device=tablet] .sp-switch {
+  position:relative;isolation:isolate;background:transparent;
+}
+html[data-device=tablet] .sp-switch::before {
+  content:'';position:absolute;z-index:-1;inset:50% 0 auto;height:27px;border-radius:99px;
+  transform:translateY(-50%);background:var(--sp-line);
+}
+html[data-device=tablet] .sp-switch[aria-checked=true] {background:transparent;}
+html[data-device=tablet] .sp-switch[aria-checked=true]::before {background:var(--sp-lavender);}
+html[data-device=tablet] .pr-page .pr-pair-row.pr-pair-clearable .pr-pair {padding-inline-end:48px;}
+html[data-device=tablet] .cc :is(.cc-tabs,.cc-segments,.cc-menu button) {touch-action:manipulation;}
+html[data-device=tablet] #root :is(.cc-checkbox,.cc-option) {display:inline-flex;align-items:center;}
+html[data-device=tablet] .cc :is(.cc-back,.cc-link),html[data-device=tablet] .hb-back {padding-block:6px;}
+html[data-device=tablet] :where(.cc,.sp-wizard) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea,select) {font-size:max(16px,1em);}
+html[data-device=tablet] :is(.sp-auth,.sp-app,.sp-wizard,dialog) :focus-visible {outline-color:var(--sp-focus);}
+
+@media (max-width:830px) {
+  html:is([data-device=tablet],[data-device=desktop]) {
+    .sp-header-inner {gap:8px;padding-inline:clamp(16px,3vw,24px);}
+    .sp-desktop-nav {gap:2px;flex-wrap:wrap;}
+    .sp-desktop-nav a {padding-inline:9px;}
+    .sp-header-name,.sp-header-caret {display:none;}
+    .sp-header-account {gap:3px;}
+    .sp-main {padding-inline:clamp(16px,3vw,24px);}
+    .sp-home-title {padding-bottom:18px;}
+    .sp-hero {height:clamp(145px,22vw,187px);}
+    .sp-dashboard-grid {grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:clamp(15px,2.4vw,20px);}
+    .sp-skills .sp-section-heading {gap:7px;}
+    .sp-hero-info {width:45%;}
+    .sp-class-strip {padding-inline:14px;}
+    .cc .cc-header {flex-wrap:wrap;}
+    .cc .cc-editor-layout {grid-template-columns:minmax(0,1fr) minmax(148px,23%);}
+    .cc .cc-library-tools,.cc .cc-library-search {flex-wrap:wrap;}
+    .cc .cc-library-search .cc-search {flex:1 1 190px;}
+    .cc .cc-form-grid,.cc .cc-four-fields {min-width:0;}
+    .cc .cc-form-grid>* {min-width:0;}
+    .cc .cc-tabs,.cc .cc-segments {max-width:100%;flex-wrap:wrap;}
+    .cc .cc-library-card-actions {flex-wrap:wrap;}
+    .cc .cc-btn {max-width:100%;white-space:normal;}
+  }
+}
+@media (max-width:740px) {
+  html:is([data-device=tablet],[data-device=desktop]) {
+    .sp-header-inner {
+      display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand account' 'nav nav';
+      justify-content:stretch;min-height:0;gap:2px 12px;padding-block:6px;
+    }
+    .sp-header .sp-logo {grid-area:brand;justify-self:start;display:inline-flex;align-items:center;font-size:30px;}
+    .sp-header-account {grid-area:account;justify-self:end;}
+    .sp-header-name {display:inline;max-width:min(160px,24vw);}
+    .sp-desktop-nav {grid-area:nav;display:flex;justify-content:flex-start;align-items:stretch;gap:2px 4px;}
+    .sp-desktop-nav a {padding:8px 13px;}
+    #root .sp-app>.sp-main {width:100%;margin-inline:auto;padding:20px clamp(15px,3.2vw,24px) 42px;}
+    .sp-streak-shortcut {position:relative;}
+    .sp-home-title h1 {font-size:clamp(27px,4.6vw,34px);}
+    .sp-auth {gap:16px;padding:14px;}
+    .sp-auth-side {padding:20px 10px;}
+    .sp-auth-art {min-width:0;}
+    .sp-auth-art .sp-logo {font-size:31px;}
+    .cc .cc-reference-view {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(165px,1fr);max-width:100%;align-items:start;gap:16px;}
+    .cc .cc-hub-aside,.cc .cc-skills-view .cc-back {display:block;}
+    .cc .cc-hub-links button {min-height:52px;padding:9px 13px;gap:10px;}
+    .cc .cc-hub-links button span {font-size:clamp(16px,2.5vw,19px);}
+    .cc .cc-hub-aside .cc-aside-card {padding:14px;gap:11px;}
+    .cc .cc-hub-hero {aspect-ratio:2.4;border-radius:23px;}
+    .cc .cc-hub-foot button {min-height:50px;font-size:18px;}
+    .cc .cc-library-tools {align-items:center;flex-direction:row;}
+    .cc .cc-resource-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));}
+    .cc .cc-editor-layout {display:block;}
+    .cc .cc-editor-aside {display:block;position:static;margin-top:22px;}
+    .hb-reader-layout {grid-template-columns:minmax(0,1fr);}
+    .hb-page .hb-outline {display:block;position:static;margin-top:20px;}
+    .hb-outline nav {display:flex;flex-wrap:wrap;gap:5px 12px;}
+    .rw-top .rw-logo {display:none;}
+  }
+}
+@media (max-width:579px) {
+  html:is([data-device=tablet],[data-device=desktop]) {
+    .sp-dashboard-grid,.cc .cc-reference-view,.sp-profile-grid {grid-template-columns:minmax(0,1fr);}
+    .sp-dict-tools {flex-wrap:wrap;}
+    .sp-search {flex:1 1 200px;min-width:0;}
+    .sp-dashboard-aside {margin-top:8px;}
+    .sp-home-title {align-items:center;gap:8px;}
+    .sp-auth {display:block;}
+    .sp-auth-art {min-height:0;padding:16px 20px;align-items:center;border-radius:18px;}
+    .sp-auth-art .sp-auth-owl,.sp-auth-caption {display:none;}
+    .sp-auth-side {padding:24px 6px;}
+    .sp-desktop-nav a {padding-inline:9px;}
+    .sp-header-inner {gap:1px 5px;}
+  }
+}

@@ -1,0 +1,68 @@
+@supports (-webkit-touch-callout:none){
+  @media (pointer:coarse){
+    body :is(input:not([type=range],[type=checkbox],[type=radio],[type=file]),textarea,select,[contenteditable=true]){font-size:max(16px,1em)!important}
+    :root[data-keyboard=open] dialog[open]{max-height:calc(var(--speechy-visible-height,100svh) - 24px)}
+  }
+}
+@media (display-mode:standalone){html{overscroll-behavior-y:none}body{margin:0} .sp-mobile-bar{padding-bottom:max(8px,var(--sp-inset-bottom,0px))}}
+
+:root {
+  --sp-status-color: var(--sp-paper);
+}
+.sp-skip-to-content:not(:focus) { opacity:0; pointer-events:none; }
+@media (max-width:700px) {
+  :root[data-device=phone][data-surface=word] { --sp-status-color:var(--sp-lavender); }
+  :root[data-device=phone][data-surface=auth] { --sp-status-color:var(--sp-status-auth); }
+  :root[data-device=phone][data-surface=exercise] { --sp-status-color:var(--sp-status-exercise); }
+  :root[data-device=phone][data-surface=streak] { --sp-status-color:var(--sp-status-streak); }
+  :root[data-device=phone][data-surface=rewards] { --sp-status-color:var(--sp-status-collection); }
+  :root[data-device=phone][data-surface=celebration] { --sp-status-color:var(--sp-status-celebration); }
+  :root[data-device=phone][data-theme=light] {
+    /* Representative top-edge colors after the route's actual artwork and overlays are combined. */
+    --sp-status-exercise:#caa2fb;--sp-status-streak:#b48bec;--sp-status-collection:#bd98ef;--sp-status-celebration:#c08cf4;
+  }
+  :root[data-device=phone][data-theme=dark] { --sp-status-collection:var(--sp-status-streak); }
+  html[data-surface], html[data-surface] body { background-color:var(--sp-status-color); }
+  html[data-device=phone][data-modal-tint] { background-color:var(--sp-modal-tint); }
+  .sp-app { background-color:var(--sp-paper); }
+  /* Full-bleed iOS paints the route's artwork under the clock. When the OS keeps
+     its own bar outside the viewport, soften just the first pixels of the page. */
+  :root[data-device=phone]:is([data-surface=auth],[data-surface=exercise],[data-surface=streak],[data-surface=rewards],[data-surface=celebration]) #root::before {
+    content:''; position:absolute; pointer-events:none; z-index:8; inset:0 0 auto;
+    height:clamp(0px,calc(26px - var(--sp-inset-top)),26px);
+    background:linear-gradient(to bottom,var(--sp-status-color),transparent);
+  }
+  :root[data-device=phone][data-theme=dark] .pr-page.pr-stage:not(.pr-skill-stage) {
+    background-image:linear-gradient(180deg,#1a1025d4,#2c1f3ce0 35%,#251a32ed),url('/backgrounds/exercise.webp');
+  }
+  :root[data-device=phone][data-theme=dark] .rw-streak {
+    background-image:linear-gradient(165deg,#281432cc,#392849e8 52%,#282030f0),url('/backgrounds/exercise.webp');
+  }
+  :root[data-device=phone][data-theme=dark] .rw-celebration {
+    background-image:linear-gradient(180deg,#2b1c34c7,#382343e4 42%,#251c2eea),url('/backgrounds/celebration.webp');
+  }
+  :root[data-device=phone][data-theme=dark] .sp-auth {
+    background-image:linear-gradient(180deg,#1c1420d4,#392744e8 47%,#241c2aef 100%),url('/backgrounds/campus.webp');
+  }
+  :root[data-device=phone] .sp-route-word .sp-word-head {
+    background-color:var(--sp-status-color);
+    min-height:calc(202px + var(--sp-inset-top));
+    padding-top:calc(18px + var(--sp-inset-top));
+  }
+  :root[data-device=phone] .sp-route-word .sp-word-back { top:calc(6px + var(--sp-inset-top)); }
+  :root[data-device=phone] .sp-route-word {
+    background:linear-gradient(to bottom, var(--sp-status-color) var(--sp-inset-top), var(--sp-paper) var(--sp-inset-top));
+  }
+  /* Nested screens own their return destination, including the editor's draft save. */
+  :root[data-device=phone] .sp-route-handbook .sp-header,
+  :root[data-device=phone] .sp-app:has(.cc .cc-back):not(:has(.cc-skills-view)) .sp-header { display:none; }
+  :root[data-device=phone] .sp-route-handbook .sp-main, :root[data-device=phone] .sp-app:has(.cc .cc-back):not(:has(.cc-skills-view)) .sp-main {
+    padding-top:max(12px,calc(var(--sp-inset-top) + 4px));
+  }
+  :root[data-device=phone] .sp-route-profile .sp-content-page > .sp-back { display:none; }
+  :root[data-device=phone] .sp-route-profile .sp-content-page > .sp-page-heading { margin-top:0; }
+  :root[data-device=phone] .sp-wizard-header { padding-top:max(12px, var(--sp-inset-top)); }
+}
+@media (max-width:700px) and (prefers-contrast:more) {
+  :root[data-device=phone][data-theme=light][data-surface=word] { --sp-status-color:#8056b1; }
+}

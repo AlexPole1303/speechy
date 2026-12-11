@@ -1,0 +1,39 @@
+/* Keep the search icon and input inside one focus boundary. Its clear button has its own keyboard target. */
+:root #root :is(.cc-search,.hb-search,.sp-search,.hb-skill-filter):focus-within { outline:none; }
+:root #root :is(.cc-search,.hb-search,.sp-search,.hb-skill-filter) > :is(input,select):focus:not([aria-invalid=true],:user-invalid) {
+  outline:none !important;
+  box-shadow:none;
+}
+:root:where(:not([data-input-method=pointer])) #root :is(.cc-search,.hb-search,.sp-search,.hb-skill-filter):has(> :is(input,select):focus-visible) {
+  outline:2px solid var(--sp-focus);outline-offset:3px;
+}
+:root:not([data-input-method=pointer]) #root .sp-field input:focus-visible:not([aria-invalid=true],:user-invalid) {
+  outline:2px solid var(--sp-focus);outline-offset:3px;box-shadow:none;
+}
+:root #root :is(a[href],button,summary,label,[role=button],[role=switch]) { -webkit-tap-highlight-color:transparent; }
+
+@media (forced-colors:none) and (prefers-contrast:no-preference) {
+  :root[data-input-method=pointer] #root :is(a[href],button,summary,input,textarea,select,[role=button],[role=switch]):focus:not([aria-invalid=true],:user-invalid) {
+    outline:none !important;
+  }
+  :root[data-input-method=pointer] #root .sp-field input:focus:not([aria-invalid=true],:user-invalid) {
+    box-shadow:none;
+  }
+  :root[data-input-method=keyboard] #root :is(a[href],button,summary,input,textarea,select,[role=button],[role=switch]):focus-visible {
+    outline-color:var(--sp-focus);
+  }
+}
+@media (prefers-contrast:more) {
+  :root #root :is(.cc-search,.hb-search,.sp-search,.hb-skill-filter):has(> :is(input,select):focus-visible) {
+    outline:3px solid var(--sp-focus);outline-offset:3px;
+  }
+}
+@media (forced-colors:active) {
+  #root :is(a[href],button,summary,input,textarea,select,[role=button],[role=switch]):focus-visible {
+    outline:2px solid Highlight;
+    forced-color-adjust:auto;
+  }
+  :root #root :is(.cc-search,.hb-search,.sp-search,.hb-skill-filter):has(> :is(input,select):focus-visible) {
+    outline:2px solid Highlight;outline-offset:3px;
+  }
+}
